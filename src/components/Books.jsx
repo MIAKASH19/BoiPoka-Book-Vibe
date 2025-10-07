@@ -2,7 +2,6 @@ import React from 'react'
 import BookCard from './BookCard'
 
 const Books = ({data}) => {
-    console.log(data, "data")
   return (
     <div>
         <h1 className='text-center text-6xl'>Books</h1>

@@ -1,14 +1,20 @@
 import React, { useEffect } from "react";
 import { useLoaderData, useParams, useNavigate } from "react-router";
+import { addToStoreDB } from "../utility/addToDB";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
+
+const MySwal = withReactContent(Swal);
 
 const BookDetails = () => {
   const data = useLoaderData();
   const { id } = useParams();
-  const navigate = useNavigate(); // ✅ useNavigate hook
-  const bookId = parseInt(id);
-  const singleBook = data.find((book) => book.bookId === bookId);
+  const navigate = useNavigate();
+  const singlebookId = parseInt(id);
+  const singleBook = data.find((book) => book.bookId === singlebookId);
 
   const {
+    bookId,
     bookName,
     author,
     image,
@@ -26,6 +32,16 @@ const BookDetails = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleMarkAsRead = (id) => {
+
+    MySwal.fire({
+      title: "Good job!",
+      text: "You Added A Book to the List",
+      icon: "success",
+    });
+    addToStoreDB(id);
+  };
 
   return (
     <div className="max-w-5xl mx-auto p-6 bg-gray-50 border border-zinc-300 rounded-lg shadow-md my-32">
@@ -75,11 +91,16 @@ const BookDetails = () => {
             </div>
           </div>
 
-          <h1 className="text-yellow-500 font-semibold text-xl">Price: {price}$</h1>
+          <h1 className="text-yellow-500 font-semibold text-xl">
+            Price: {price}$
+          </h1>
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition cursor-pointer">
+            <button
+              onClick={() => handleMarkAsRead(id)}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition cursor-pointer"
+            >
               Mark as Read
             </button>
             <button className="bg-gray-200 hover:bg-gray-300 text-gray-900 px-6 py-3 rounded-lg transition cursor-pointer">

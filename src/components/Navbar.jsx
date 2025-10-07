@@ -48,7 +48,7 @@ const Navbar = () => {
         <a className="btn btn-ghost text-xl">BoiPoka</a>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal flex gap-5 items-center px-1">
+        <ul className="menu menu-horizontal flex gap-2 items-center px-1">
           <NavLink
             to="/"
             className={({ isActive }) =>

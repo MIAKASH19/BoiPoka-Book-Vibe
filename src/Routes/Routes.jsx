@@ -4,10 +4,12 @@ import App from "../App";
 import ListedBooks from "../components/ListedBooks";
 import { PagesToRead } from "../components/PagesToRead";
 import BookDetails from "../components/BookDetails";
+import ErrorPage from "../components/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
+    errorElement: <ErrorPage></ErrorPage>,
     Component: App,
     children: [
       {
@@ -20,6 +22,7 @@ export const router = createBrowserRouter([
         index: true,
         path: "/listed-books",
         Component: ListedBooks,
+        loader:()=> fetch("/data/booksData.json"),
       },
       {
         index: true,

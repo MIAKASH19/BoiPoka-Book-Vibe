@@ -10,9 +10,7 @@ const BookCard = ({ singlebook }) => {
     category,
     rating,
     totalPages,
-    yearOfPublishing,
   } = singlebook;
-  console.log(singlebook);
   return (
     <NavLink to={`/bookDetails/${bookId}`} className="card bg-base-100 w-80 shadow-xl border border-zinc-200 cursor-pointer">
       <figure className="pt-10 px-0 ">
